@@ -131,12 +131,6 @@ pre_make_target() {
 
   cp ${PKG_KERNEL_CFG_FILE} ${PKG_BUILD}/.config
 
-  # set initramfs source
-  ${PKG_BUILD}/scripts/config --set-str CONFIG_INITRAMFS_SOURCE "$(kernel_initramfs_confs) ${BUILD}/initramfs"
-
-  # set default hostname based on ${DISTRONAME}
-  ${PKG_BUILD}/scripts/config --set-str CONFIG_DEFAULT_HOSTNAME "${DISTRONAME}"
-
   # disable swap support if not enabled
   if [ ! "${SWAP_SUPPORT}" = yes ]; then
     ${PKG_BUILD}/scripts/config --disable CONFIG_SWAP
